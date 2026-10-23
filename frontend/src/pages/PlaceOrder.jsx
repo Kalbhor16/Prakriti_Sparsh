@@ -144,11 +144,25 @@ function PlaceOrder() {
         theme: {
           color: '#F83EAD',
         },
-        method: {
-          upi: true,
-          card: true,
-          netbanking: true,
-          wallet: true,
+        method: 'upi',
+        config: {
+          display: {
+            blocks: {
+              upi: {
+                name: 'Pay using UPI',
+                instruments: [
+                  {
+                    method: 'upi',
+                    flows: ['qr'],
+                  },
+                ],
+              },
+            },
+            sequence: ['block.upi'],
+            preferences: {
+              show_default_blocks: true,
+            },
+          },
         },
       }
 

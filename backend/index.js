@@ -7,12 +7,13 @@ import cors from "cors"
 import userRoutes from "./routes/userRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
 import orderRoutes from "./routes/orderRoutes.js";
+import heroRoutes from "./routes/heroRoutes.js";
 dotenv.config();
 let port=process.env.PORT || 8000;
 let app=express()
 
 app.use(cors({
-origin:["http://localhost:5173","http://localhost:5174","https://prakriti-sparsh-frontendone-ke02.onrender.com","https://prakriti-sparsh-admin.onrender.com"],
+origin:["http://localhost:5173","http://localhost:5174","http://127.0.0.1:5173","http://127.0.0.1:5174","https://prakriti-sparsh-frontendone-ke02.onrender.com","https://prakriti-sparsh-admin.onrender.com"],
 credentials:true 
 }))
 app.use(express.json())
@@ -21,6 +22,7 @@ app.use("/api/auth",authRoutes)
 app.use("/api/user",userRoutes)
 app.use("/api/product",productRoutes)
 app.use("/api/order",orderRoutes)
+app.use("/api/hero",heroRoutes)
 
 
 /*

@@ -72,7 +72,7 @@ function Orders() {
   }
 
   return (
-    <div className='w-[100vw] min-h-[100vh] bg-gradient-to-r from-[#FF57B9] via-[#FF8FD2] to-[#FFC9E8] text-white overflow-x-hidden'>
+    <div className='w-[100vw] min-h-[100vh] bg-gradient-to-b from-[#ACC8A2] via-[#BBCCAD] to-[#D0E4C2] text-[#1F3D2E] overflow-x-hidden'>
       <Nav />
       <div className='w-full flex'>
         <SideBar />
@@ -81,92 +81,92 @@ function Orders() {
             <div className='flex flex-col md:flex-row md:items-end md:justify-between gap-4'>
               <div>
                 <h1 className='text-[32px] md:text-[44px] font-semibold'>Orders Dashboard</h1>
-                <p className='text-[16px] text-[#f9f6ffcc] mt-2 max-w-[700px]'>Review recent orders, track payments, and update fulfillment status for customer purchases.</p>
+                <p className='text-[16px] text-[#2D4638]/80 mt-2 max-w-[700px]'>Review recent orders, track payments, and update fulfillment status for customer purchases.</p>
               </div>
-              <div className='bg-white/15 border border-white/30 rounded-2xl px-5 py-4'>
-                <div className='text-sm text-[#f9f6ffcc]'>Total orders</div>
+              <div className='bg-white/70 border border-[#D7E8D2] rounded-2xl px-5 py-4'>
+                <div className='text-sm text-[#2D4638]/80'>Total orders</div>
                 <div className='text-3xl font-bold mt-1'>{orders.length}</div>
               </div>
             </div>
 
             {loading ? (
-              <div className='text-lg text-white/90'>Loading orders...</div>
+              <div className='text-lg text-[#2D4638]'>Loading orders...</div>
             ) : orders.length === 0 ? (
-              <div className='rounded-3xl border border-white/20 bg-white/10 p-10 text-center text-white/90'>
+              <div className='rounded-3xl border border-[#D7E8D2] bg-[#F4F8F1] p-10 text-center text-[#2D4638]'>
                 No orders found at the moment.
               </div>
             ) : (
               <div className='grid gap-6'>
                 {orders.map((order) => (
-                  <section key={order._id} className='rounded-[32px] border border-white/20 bg-white/10 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.12)] backdrop-blur-xl'>
+                  <section key={order._id} className='rounded-[32px] border border-[#D7E8D2] bg-white/70 p-6 shadow-[0_20px_60px_rgba(31,61,46,0.12)] backdrop-blur-xl'>
                     <div className='flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4'>
                       <div>
-                        <div className='text-[22px] font-semibold text-white'>{order.address?.firstName || 'Unknown Customer'}</div>
-                        <div className='text-sm text-[#f2f2f2cc] mt-1'>{order.address?.email || 'No email provided'}</div>
-                        <div className='text-sm text-[#f2f2f2cc] mt-2'>Order ID: <span className='font-medium text-white'>{order._id}</span></div>
+                        <div className='text-[22px] font-semibold text-[#1F3D2E]'>{order.address?.firstName || 'Unknown Customer'}</div>
+                        <div className='text-sm text-[#2D4638]/80 mt-1'>{order.address?.email || 'No email provided'}</div>
+                        <div className='text-sm text-[#2D4638]/80 mt-2'>Order ID: <span className='font-medium text-[#1F3D2E]'>{order._id}</span></div>
                       </div>
                       <div className='flex flex-wrap gap-3'>
-                        <span className='rounded-full bg-[#ffffff22] px-4 py-2 text-sm text-[#f8f8f8]'>Placed on {formatDate(order.Date)}</span>
-                        <span className='rounded-full bg-[#ffffff22] px-4 py-2 text-sm text-[#f8f8f8]'>₹ {order.amount?.toFixed(2) ?? '0.00'}</span>
-                        <span className='rounded-full bg-[#ffffff22] px-4 py-2 text-sm text-[#f8f8f8]'>Payment: {order.payment ? 'Paid' : 'COD'}</span>
+                        <span className='rounded-full bg-[#EAF5E7] px-4 py-2 text-sm text-[#1F3D2E]'>Placed on {formatDate(order.Date)}</span>
+                        <span className='rounded-full bg-[#EAF5E7] px-4 py-2 text-sm text-[#1F3D2E]'>₹ {order.amount?.toFixed(2) ?? '0.00'}</span>
+                        <span className='rounded-full bg-[#EAF5E7] px-4 py-2 text-sm text-[#1F3D2E]'>Payment: {order.payment ? 'Paid' : 'COD'}</span>
                       </div>
                     </div>
 
                     <div className='grid md:grid-cols-2 gap-6 mt-6'>
-                      <div className='rounded-3xl border border-white/10 bg-white/5 p-4'>
-                        <div className='text-sm uppercase tracking-[0.2em] text-[#e4d7f0]'>Shipping</div>
-                        <p className='mt-3 text-white'>{order.address?.street || 'Street not available'}</p>
-                        <p className='text-[#f2f2f2cc]'>{order.address?.city}, {order.address?.pincode}</p>
-                        <p className='text-[#f2f2f2cc]'>{order.address?.country}</p>
-                        <p className='text-[#f2f2f2cc] mt-1'>Phone: {order.address?.phone || 'N/A'}</p>
+                      <div className='rounded-3xl border border-[#D7E8D2] bg-[#F4F8F1] p-4'>
+                        <div className='text-sm uppercase tracking-[0.2em] text-[#214D39]'>Shipping</div>
+                        <p className='mt-3 text-[#1F3D2E]'>{order.address?.street || 'Street not available'}</p>
+                        <p className='text-[#2D4638]'>{order.address?.city}, {order.address?.pincode}</p>
+                        <p className='text-[#2D4638]'>{order.address?.country}</p>
+                        <p className='text-[#2D4638] mt-1'>Phone: {order.address?.phone || 'N/A'}</p>
                       </div>
-                      <div className='rounded-3xl border border-white/10 bg-white/5 p-4'>
-                        <div className='text-sm uppercase tracking-[0.2em] text-[#e4d7f0]'>Order summary</div>
+                      <div className='rounded-3xl border border-[#D7E8D2] bg-[#F4F8F1] p-4'>
+                        <div className='text-sm uppercase tracking-[0.2em] text-[#214D39]'>Order summary</div>
                         <div className='mt-3 space-y-2'>
-                          <div className='flex items-center justify-between text-white/90'>
+                          <div className='flex items-center justify-between text-[#2D4638]'>
                             <span>Items</span>
                             <span>{order.items?.length ?? 0}</span>
                           </div>
-                          <div className='flex items-center justify-between text-white/90'>
+                          <div className='flex items-center justify-between text-[#2D4638]'>
                             <span>Method</span>
                             <span>{order.paymentMethod || 'COD'}</span>
                           </div>
-                          <div className='flex items-center justify-between text-white/90'>
+                          <div className='flex items-center justify-between text-[#2D4638]'>
                             <span>Current status</span>
-                            <span className='rounded-full bg-[#f6f6f6]/20 px-3 py-1 text-sm text-white'>{order.status}</span>
+                            <span className='rounded-full bg-[#EAF5E7] px-3 py-1 text-sm text-[#1F3D2E]'>{order.status}</span>
                           </div>
                         </div>
                       </div>
                     </div>
 
                     <div className='mt-6 grid gap-4 lg:grid-cols-[1.8fr_1fr]'>
-                      <div className='rounded-3xl border border-white/10 bg-white/5 p-4'>
-                        <div className='text-sm uppercase tracking-[0.2em] text-[#e4d7f0]'>Ordered items</div>
-                        <div className='mt-3 space-y-3 text-white/90'>
+                      <div className='rounded-3xl border border-[#D7E8D2] bg-[#F4F8F1] p-4'>
+                        <div className='text-sm uppercase tracking-[0.2em] text-[#214D39]'>Ordered items</div>
+                        <div className='mt-3 space-y-3 text-[#2D4638]'>
                           {order.items?.map((item, index) => (
-                            <div key={index} className='rounded-2xl bg-[#ffffff12] p-3'>
+                            <div key={index} className='rounded-2xl bg-[#EAF5E7] p-3'>
                               <div className='flex items-center justify-between gap-3'>
                                 <div>
                                   <p className='font-medium'>{item.name || 'Unnamed item'}</p>
-                                  <p className='text-sm text-[#f2f2f2cc]'>Qty: {item.quantity || 1}</p>
+                                  <p className='text-sm text-[#2D4638]/80'>Qty: {item.quantity || 1}</p>
                                 </div>
-                                <p className='text-sm text-[#f2f2f2cc'>₹ {item.price ?? 'N/A'}</p>
+                                <p className='text-sm text-[#2D4638]/80'>₹ {item.price ?? 'N/A'}</p>
                               </div>
                             </div>
                           ))}
                         </div>
                       </div>
 
-                      <div className='rounded-3xl border border-white/10 bg-white/5 p-4 flex flex-col justify-between gap-4'>
+                      <div className='rounded-3xl border border-[#D7E8D2] bg-[#F4F8F1] p-4 flex flex-col justify-between gap-4'>
                         <div>
-                          <label className='block text-sm uppercase tracking-[0.2em] text-[#e4d7f0] mb-3'>Update status</label>
+                          <label className='block text-sm uppercase tracking-[0.2em] text-[#214D39] mb-3'>Update status</label>
                           <select
                             value={order.status}
                             onChange={(e) => handleStatusChange(order._id, e.target.value)}
-                            className='w-full rounded-2xl border border-white/20 bg-[#ffffff12] px-4 py-3 text-white outline-none transition focus:border-[#ffe3ff]'
+                            className='w-full rounded-2xl border border-[#D7E8D2] bg-[#F4F8F1] px-4 py-3 text-[#1A2517] outline-none transition focus:border-[#406F3A]'
                           >
                             {statusOptions.map((status) => (
-                              <option key={status} value={status} className='bg-black text-white'>
+                              <option key={status} value={status} className='bg-[#F4F8F1] text-[#1A2517]'>
                                 {status}
                               </option>
                             ))}
@@ -176,7 +176,7 @@ function Orders() {
                           type='button'
                           onClick={() => handleStatusChange(order._id, order.status)}
                           disabled={updating === order._id}
-                          className='mt-2 w-full rounded-2xl bg-[#F83EAD] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#e13293] disabled:cursor-not-allowed disabled:bg-[#c285a4]'
+                          className='mt-2 w-full rounded-2xl bg-[#1F4D3A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#406F3A] disabled:cursor-not-allowed disabled:bg-[#A8B7A3]'
                         >
                           {updating === order._id ? 'Updating…' : 'Save status'}
                         </button>

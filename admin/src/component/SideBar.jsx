@@ -2,6 +2,7 @@ import React from 'react'
 import { IoIosAddCircleOutline } from 'react-icons/io'
 import { FaRegRectangleList } from 'react-icons/fa6'
 import { SiTicktick } from 'react-icons/si'
+import { RiSlideshow3Line } from 'react-icons/ri'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 function SideBar() {
@@ -23,10 +24,15 @@ function SideBar() {
       icon: SiTicktick,
       path: '/orders',
     },
+    {
+      name: 'Hero Section',
+      icon: RiSlideshow3Line,
+      path: '/hero',
+    },
   ]
   return (
     <aside
-      className="fixed left-0 top-[80px] z-40 h-[calc(100vh-80px)] w-[70px] md:w-[220px] bg-white border-r border-gray-200 shadow-sm transition-all duration-300
+      className="fixed left-0 top-[80px] z-40 h-[calc(100vh-80px)] w-[70px] md:w-[220px] bg-[#F4F8F1] border-r border-[#D7E8D2] shadow-sm transition-all duration-300
       "
     >
       <div className="flex flex-col gap-2 p-3 md:p-4 mt-4">
@@ -39,8 +45,8 @@ function SideBar() {
               onClick={() => navigate(item.path)}
               className={`group relative flex items-center justify-center md:justify-start gap-3 px-3 md:px-4 py-3 rounded-xl cursor-pointer transition-all duration-200
                 ${isActive
-                  ? 'bg-[#F83EAD] text-white shadow-md'
-                  : 'text-gray-600 hover:bg-pink-50 hover:text-[#F83EAD]'
+                  ? 'bg-[#1F4D3A] text-white shadow-md'
+                  : 'text-[#2D4638] hover:bg-[#E1F2D0] hover:text-[#1F4D3A]'
                 }
               `}
             >
@@ -64,7 +70,7 @@ function SideBar() {
                   md:hidden
                   absolute left-[65px]
                   whitespace-nowrap
-                  bg-gray-900
+                  bg-[#1F3D2E]
                   text-white
                   text-xs
                   px-2 py-1

@@ -41,7 +41,7 @@ function Home() {
   }, [])
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-[#ff57b9] via-[#ff8fd2] to-[#ffc9e8] text-white">
+    <div className="min-h-screen w-full bg-gradient-to-b from-[#ACC8A2] via-[#BBCCAD] to-[#D0E4C2] text-[#1F3D2E]">
 
       <Nav />
 
@@ -51,7 +51,7 @@ function Home() {
 
         
         <div className="mb-10">
-          <p className="text-white/80 text-sm sm:text-base mb-2">
+          <p className="text-[#2D4638]/80 text-sm sm:text-base mb-2">
             Welcome back 👋
           </p>
 
@@ -59,7 +59,7 @@ function Home() {
             PrakritiSparsh
           </h1>
 
-          <p className="text-white/80 mt-2 text-sm sm:text-base">
+          <p className="text-[#2D4638]/80 mt-2 text-sm sm:text-base">
             Admin Dashboard
           </p>
         </div>
@@ -67,18 +67,18 @@ function Home() {
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 max-w-5xl">
 
           <div
-            className="group bg-white/20 backdrop-blur-lg
-            border border-white/30 rounded-2xl
+            className="group bg-white/70 backdrop-blur-lg
+            border border-[#D7E8D2] rounded-2xl
             p-6 sm:p-8
-            shadow-lg shadow-black/10
-            hover:bg-white/30
+            shadow-lg shadow-[#1F3D2E]/10
+            hover:bg-[#EAF5E7]
             hover:-translate-y-1
             transition-all duration-300"
           >
 
             <div className="flex items-center justify-between mb-6">
               <div>
-                <p className="text-white/80 text-sm sm:text-base">
+                <p className="text-[#2D4638]/80 text-sm sm:text-base">
                   Total Products
                 </p>
 
@@ -87,29 +87,29 @@ function Home() {
                 </h2>
               </div>
 
-              <div className="w-14 h-14 rounded-xl bg-white/25 flex items-center justify-center text-2xl">
+              <div className="w-14 h-14 rounded-xl bg-[#EAF5E7] flex items-center justify-center text-2xl">
                 📦
               </div>
             </div>
 
-            <div className="h-1 w-full bg-white/20 rounded-full overflow-hidden">
-              <div className="h-full w-[70%] bg-white rounded-full" />
+            <div className="h-1 w-full bg-[#D7E8D2] rounded-full overflow-hidden">
+              <div className="h-full w-[70%] bg-[#406F3A] rounded-full" />
             </div>
           </div>
 
           <div
-            className="group bg-white/20 backdrop-blur-lg
-            border border-white/30 rounded-2xl
+            className="group bg-white/70 backdrop-blur-lg
+            border border-[#D7E8D2] rounded-2xl
             p-6 sm:p-8
-            shadow-lg shadow-black/10
-            hover:bg-white/30
+            shadow-lg shadow-[#1F3D2E]/10
+            hover:bg-[#EAF5E7]
             hover:-translate-y-1
             transition-all duration-300"
           >
 
             <div className="flex items-center justify-between mb-6">
               <div>
-                <p className="text-white/80 text-sm sm:text-base">
+                <p className="text-[#2D4638]/80 text-sm sm:text-base">
                   Total Orders
                 </p>
 
@@ -118,26 +118,26 @@ function Home() {
                 </h2>
               </div>
 
-              <div className="w-14 h-14 rounded-xl bg-white/25 flex items-center justify-center text-2xl">
+              <div className="w-14 h-14 rounded-xl bg-[#EAF5E7] flex items-center justify-center text-2xl">
                 🛒
               </div>
             </div>
 
-            <div className="h-1 w-full bg-white/20 rounded-full overflow-hidden">
-              <div className="h-full w-[55%] bg-white rounded-full" />
+            <div className="h-1 w-full bg-[#D7E8D2] rounded-full overflow-hidden">
+              <div className="h-full w-[55%] bg-[#406F3A] rounded-full" />
             </div>
           </div>
 
         </div>
 
         <div className="mt-8 max-w-5xl">
-          <div className="bg-white/15 backdrop-blur-lg border border-white/20 rounded-2xl p-6 sm:p-8">
+          <div className="bg-[#F4F8F1] backdrop-blur-lg border border-[#D7E8D2] rounded-2xl p-6 sm:p-8">
 
             <h2 className="text-xl sm:text-2xl font-semibold">
               Manage Your Store
             </h2>
 
-            <p className="text-white/75 mt-2 text-sm sm:text-base">
+            <p className="text-[#2D4638]/75 mt-2 text-sm sm:text-base">
               Use the sidebar to manage products, orders, customers,
               and other PrakritiSparsh store activities.
             </p>
