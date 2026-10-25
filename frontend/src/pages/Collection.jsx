@@ -1,4 +1,5 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useMemo, useState } from "react";
+import axios from "axios";
 import { FaChevronRight, FaChevronDown } from "react-icons/fa";
 import { FiSliders } from "react-icons/fi";
 import Title from "../component/Title";
@@ -8,11 +9,25 @@ import Card from "../component/Card";
 function Collection() {
   const [showFilter, setShowFilter] = useState(false);
 
-  const { products, search, isProductsLoading, productsError } = useContext(shopDataContext);
+  const {
+    products,
+    search,
+    setSearch,
+    serverUrl,
+    isProductsLoading,
+    productsError,
+  } = useContext(shopDataContext);
 
-  const [filterProduct, setFilterProduct] = useState([]);
+  const [searchProducts, setSearchProducts] = useState([]);
+  const [searchTotal, setSearchTotal] = useState(0);
+  const [searchLoading, setSearchLoading] = useState(false);
+  const [searchError, setSearchError] = useState("");
   const [category, setCategory] = useState([]);
   const [subCategory, setSubCategory] = useState([]);
+  const [sortType, setSortType] = useState("newest");
+  const [page, setPage] = useState(1);
+  const normalizedSearch = search.trim().replace(/\s+/g, " ");
+  const pageSize = 12;
 
   const toggleCategory = (e) => {
     const value = e.target.value;
@@ -34,29 +49,77 @@ function Collection() {
     }
   };
 
+  const filteredProducts = useMemo(() => {
+    let result = products.filter((item) =>
+      (!category.length || category.includes(item.category)) &&
+      (!subCategory.length || subCategory.includes(item.subCategory))
+    );
+    const sorters = {
+      newest: (left, right) => Number(right.date || 0) - Number(left.date || 0),
+      "price-low-high": (left, right) => Number(left.price || 0) - Number(right.price || 0),
+      "price-high-low": (left, right) => Number(right.price || 0) - Number(left.price || 0),
+    };
+    return result.sort(sorters[sortType]);
+  }, [products, category, subCategory, sortType]);
+
   useEffect(() => {
-    let productCopy = [...products];
+    setPage(1);
+  }, [normalizedSearch, category, subCategory, sortType]);
 
-    if (search?.trim()) {
-      productCopy = productCopy.filter((item) =>
-        item.name.toLowerCase().includes(search.toLowerCase())
-      );
+  useEffect(() => {
+    if (!normalizedSearch) {
+      setSearchProducts([]);
+      setSearchTotal(0);
+      setSearchError("");
+      setSearchLoading(false);
+      return undefined;
     }
 
-    if (category.length > 0) {
-      productCopy = productCopy.filter((item) =>
-        category.includes(item.category)
-      );
-    }
+    const controller = new AbortController();
+    setSearchLoading(true);
+    setSearchError("");
+    const timer = setTimeout(async () => {
+      try {
+        const response = await axios.get(`${serverUrl}/api/product/search`, {
+          params: {
+            q: normalizedSearch,
+            category: category.join(","),
+            subCategory: subCategory.join(","),
+            sort: sortType,
+            page,
+            limit: pageSize,
+          },
+          signal: controller.signal,
+        });
+        if (!Array.isArray(response.data?.products)) {
+          throw new Error("Invalid search response");
+        }
+        setSearchProducts(response.data.products);
+        setSearchTotal(Number(response.data.total) || 0);
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          setSearchError(error.response?.data?.message || "Unable to search products. Please try again.");
+          setSearchProducts([]);
+          setSearchTotal(0);
+        }
+      } finally {
+        if (!controller.signal.aborted) setSearchLoading(false);
+      }
+    }, 300);
 
-    if (subCategory.length > 0) {
-      productCopy = productCopy.filter((item) =>
-        subCategory.includes(item.subCategory)
-      );
-    }
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [normalizedSearch, category, subCategory, sortType, page, pageSize, serverUrl]);
 
-    setFilterProduct(productCopy);
-  }, [products, search, category, subCategory]);
+  const visibleProducts = normalizedSearch
+    ? searchProducts
+    : filteredProducts.slice((page - 1) * pageSize, page * pageSize);
+  const resultCount = normalizedSearch ? searchTotal : filteredProducts.length;
+  const totalPages = Math.ceil(resultCount / pageSize);
+  const loading = normalizedSearch ? searchLoading : isProductsLoading;
+  const error = normalizedSearch ? searchError : productsError;
 
   const clearFilters = () => {
     setCategory([]);
@@ -165,7 +228,7 @@ function Collection() {
               </h3>
 
               <div className="space-y-3">
-                {["Men", "Women", "Kids", "Both"].map((item) => (
+                {["Cosmetic", "Herbal Syrup"].map((item) => (
                   <label
                     key={item}
                     className="
@@ -203,7 +266,7 @@ function Collection() {
               </h3>
 
               <div className="space-y-3">
-                {["Powder", "Syrup", "Tablets", "Oil"].map((item) => (
+                {["Capsules", "Tablets", "Herbal Juice"].map((item) => (
                   <label
                     key={item}
                     className="
@@ -251,37 +314,36 @@ function Collection() {
             "
           >
             <Title
-              text1="ALL"
-              text2="COLLECTIONS"
+            text1="ALL"
+            text2="COLLECTIONS"
             />
 
-            {/* Product Count */}
-            <div
-              className="
-                bg-white
-                border
-                border-gray-200
-                rounded-full
-                px-4
-                py-2
-                text-sm
-                text-gray-600
-                shadow-sm
-                w-fit
-              "
+            <div className="flex flex-wrap items-center gap-3">
+            <div className="w-fit rounded-full border border-gray-200 bg-white px-4 py-2 text-sm text-gray-600 shadow-sm">
+              {resultCount} Products
+            </div>
+            <label className="sr-only" htmlFor="collection-sort">Sort products</label>
+            <select
+              id="collection-sort"
+              value={sortType}
+              onChange={(event) => setSortType(event.target.value)}
+              className="rounded-full border border-gray-200 bg-white px-4 py-2 text-sm text-gray-700 shadow-sm outline-none focus:border-[#1F4D3A]"
             >
-              {filterProduct.length} Products
+              <option value="newest">Newest</option>
+              <option value="price-low-high">Price: Low to High</option>
+              <option value="price-high-low">Price: High to Low</option>
+            </select>
             </div>
           </div>
-          {isProductsLoading ? (
+          {loading ? (
             <div role="status" className="min-h-[220px] flex items-center justify-center text-sm text-[#1F4D3A]">
-              Loading products...
+            {normalizedSearch ? "Searching products..." : "Loading products..."}
             </div>
-          ) : productsError ? (
+          ) : error ? (
             <div role="alert" className="min-h-[220px] flex items-center justify-center text-center text-sm text-red-800">
-              {productsError}
+            {error}
             </div>
-          ) : filterProduct.length > 0 ? (
+          ) : visibleProducts.length > 0 ? (
             <div
               className="
                 grid
@@ -295,12 +357,13 @@ function Collection() {
                 lg:gap-6
               "
             >
-              {filterProduct.map((item) => (
+              {visibleProducts.map((item) => (
                 <Card
                   key={item._id}
                   id={item._id}
                   name={item.name}
                   price={item.price}
+                  mrp={item.mrp}
                   image={item.image1}
                 />
               ))}
@@ -324,7 +387,7 @@ function Collection() {
             >
               <div className=" w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center text-2xl mb-4 " >🌿 </div>
               <h2 className="text-xl font-semibold text-gray-800">
-                No Products Found
+                {normalizedSearch ? "No Matching Products" : "No Products Found"}
               </h2>
 
               <p className="text-sm text-gray-500 mt-2 max-w-[350px]">
@@ -333,7 +396,10 @@ function Collection() {
               </p>
 
               <button
-                onClick={clearFilters}
+                onClick={() => {
+                  clearFilters();
+                  if (normalizedSearch) setSearch("");
+                }}
                 className="
                   mt-5
                   px-5
@@ -347,7 +413,28 @@ function Collection() {
                   transition
                 "
               >
-                Clear Filters
+                {normalizedSearch ? "Clear Search and Filters" : "Clear Filters"}
+              </button>
+            </div>
+          )}
+          {!loading && !error && totalPages > 1 && (
+            <div className="mt-8 flex items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={() => setPage((current) => Math.max(current - 1, 1))}
+                disabled={page === 1}
+                className="rounded-full border border-[#1F4D3A] px-4 py-2 text-sm text-[#1F4D3A] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Previous
+              </button>
+              <span className="text-sm text-gray-700">Page {page} of {totalPages}</span>
+              <button
+                type="button"
+                onClick={() => setPage((current) => Math.min(current + 1, totalPages))}
+                disabled={page >= totalPages}
+                className="rounded-full border border-[#1F4D3A] px-4 py-2 text-sm text-[#1F4D3A] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Next
               </button>
             </div>
           )}

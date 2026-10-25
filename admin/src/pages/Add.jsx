@@ -13,6 +13,7 @@ function Add() {
   let [description, setDescription] = useState("")
   let [category, setCategory] = useState("Men")
   let [price, setPrice] = useState("")
+  let [mrp, setMrp] = useState("")
   let [subCategory, setSubCategory] = useState("Syrup")
   let [bestSeller, setBestSeller] = useState(false)
   let [errorMessage, setErrorMessage] = useState("")
@@ -38,6 +39,7 @@ function Add() {
           formData.append("name",name)
           formData.append("description",description)
           formData.append("price",price)
+          if (mrp) formData.append("mrp",mrp)
           formData.append("subCategory",subCategory)
           formData.append("category",category)
           formData.append("bestseller",bestSeller)
@@ -53,6 +55,7 @@ function Add() {
           setImage3(null)
           setImage4(null)
           setPrice("")
+          setMrp("")
           setBestSeller(false)
           setCategory("Men")
           setSubCategory("Syrup")
@@ -106,25 +109,28 @@ function Add() {
             <div className='md:w-[30%] w-[80%] flex items-start sm:justify-center flex-col gap-[10px]'>
               <p className='text-[20px] md:text-[25px] font-semibold w-[100%]'>Product Category</p>
               <select name="" id="" className='bg-[#F4F8F1] text-[#1A2517] w-[60%] px-[10px] py-[7px] rounded-lg hover:border-[#406F3A] border-[2px] border-[#D7E8D2]' onChange={(e)=>setCategory(e.target.value)} value={category}  required>
-                <option value="Men">Men</option>
-                <option value="Women">Women</option>
-                <option value="Kids">Kids</option>
-                <option value="Both">Both</option>
+                <option value="Cosmetic">Cosmetic</option>
+                <option value="Herbal Syrup">Herbal Syrup</option>
               </select>
             </div>
             <div className='md:w-[30%] w-[80%] flex items-start sm:justify-center flex-col gap-[10px]'>
               <p className='text-[20px] md:text-[25px] font-semibold w-[100%]'>Sub-Category</p>
               <select name="" id="" className='bg-[#F4F8F1] text-[#1A2517] w-[60%] px-[10px] py-[7px] rounded-lg hover:border-[#406F3A] border-[2px] border-[#D7E8D2]' onChange={(e)=>setSubCategory(e.target.value)} value={subCategory}>
-                 <option value="Powder">Powder</option>
-                <option value="Syrup">Syrup</option>
+                 <option value="Capsules">Capsules</option>
                 <option value="Tablets">Tablets</option>
-                <option value="Oil">Oil</option>
+                <option value="Herbal Juice">Herbal Juice</option>
               </select>
             </div>
           </div>
-          <div className='w-[80%] h-[100px] flex items-start justify-center flex-col gap-[10px]'>
-            <p className='text-[20px] md:text-[25px] font-semibold'>Product Price</p>
+          <div className='w-[80%] flex flex-wrap items-start gap-[20px]'>
+            <div className='flex flex-col gap-[10px]'>
+              <p className='text-[20px] md:text-[25px] font-semibold'>Selling Price</p>
             <input type="number" min="0.01" step="0.01" placeholder='₹ 2000' className='w-[600px] max-w-[98%] h-[40px] rounded-lg hover:border-[#406F3A] border-[2px] border-[#D7E8D2] cursor-pointer bg-[#F4F8F1] px-[20px] text-[18px] text-[#1A2517] placeholder:text-[#2D4638]/60'onChange={(e)=>setPrice(e.target.value)} value={price} required/>
+            </div>
+            <div className='flex flex-col gap-[10px]'>
+              <p className='text-[20px] md:text-[25px] font-semibold'>MRP (optional)</p>
+              <input type="number" min="0.01" step="0.01" placeholder='₹ 2500' className='w-[600px] max-w-[98%] h-[40px] rounded-lg hover:border-[#406F3A] border-[2px] border-[#D7E8D2] cursor-pointer bg-[#F4F8F1] px-[20px] text-[18px] text-[#1A2517] placeholder:text-[#2D4638]/60' onChange={(e)=>setMrp(e.target.value)} value={mrp}/>
+            </div>
           </div>
           <div className='w-[80%] flex items-center justify-start gap-[10px] mt-[20px]'>
             <input type="checkbox" id='checkbox' className='w-[25px] h-[25px] cursor-pointer' checked={bestSeller} onChange={(e)=>setBestSeller(e.target.checked)}/>

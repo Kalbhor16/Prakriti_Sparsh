@@ -3,21 +3,18 @@ import { useNavigate, useParams } from 'react-router-dom'
 import Title from '../component/Title'
 import { shopDataContext } from '../context/ShopContext'
 import { FaArrowLeft } from 'react-icons/fa'
+import ProductPrice from '../component/ProductPrice'
 
 function ProductDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { products, currency, addToCart } = useContext(shopDataContext)
-  const [product, setProduct] = useState(null)
   const [selectedImage, setSelectedImage] = useState('')
+  const product = products.find((item) => item._id === id) || null
 
   useEffect(() => {
-    if (products.length > 0) {
-      const found = products.find((item) => item._id === id)
-      setProduct(found || null)
-      setSelectedImage(found?.image1 || '')
-    }
-  }, [products, id])
+    setSelectedImage(product?.image1 || '')
+  }, [product])
 
   if (!product) {
     return (
@@ -82,7 +79,7 @@ function ProductDetail() {
               {product.category} • {product.subCategory}
             </p>
             <h1 className="text-4xl font-semibold mb-4">{product.name}</h1>
-            <p className="text-3xl font-bold mb-6">{currency} {product.price}</p>
+            <ProductPrice price={product.price} mrp={product.mrp} currency={currency} className="mb-6" />
             <p className="leading-8 mb-8">{product.description}</p>
             <div className="grid gap-4">
               <button

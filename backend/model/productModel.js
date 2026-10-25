@@ -29,6 +29,10 @@ const productSchema=new mongoose.Schema({
         required:true,
         min:0.01
     },
+    mrp:{
+        type:Number,
+        min:0.01
+    },
     category:{
         type:String,
         required:true
@@ -45,6 +49,12 @@ const productSchema=new mongoose.Schema({
         type:Boolean
     }  
 },{timestamps:true})
+
+productSchema.index({ category: 1, subCategory: 1, date: -1 })
+productSchema.index({ subCategory: 1, date: -1 })
+productSchema.index({ date: -1 })
+productSchema.index({ price: 1 })
+
 const Product=mongoose.model("Product",productSchema)
 
 export default Product

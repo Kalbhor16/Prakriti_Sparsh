@@ -3,18 +3,18 @@ import logo from "../assets/logo.png";
 import { LuUser } from "react-icons/lu";
 import { FaOpencart } from "react-icons/fa6";
 import { userDataContext } from "../context/UserContext";
-import { BiSearchAlt } from "react-icons/bi";
 import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { authDataContext } from "../context/AuthContext";
 import { FcHome, FcAbout } from "react-icons/fc";
 import { RiHeartAddLine } from "react-icons/ri";
+import SearchBox from "./SearchBox";
 import { shopDataContext } from "../context/ShopContext";
 
 function Nav() {
   const { userData, setUserData } = useContext(userDataContext);
   const { serverUrl } = useContext(authDataContext);
-  const { search, setSearch, cartCount } = useContext(shopDataContext);
+  const { cartCount } = useContext(shopDataContext);
 
   const [showProfile, setShowProfile] = useState(false);
 
@@ -66,82 +66,10 @@ function Nav() {
           </h1>
         </div>
 
-        <div className="flex-1 flex justify-center">
-          <ul className="flex items-center gap-2 lg:gap-4">
-
-            <li
-              onClick={() => navigate("/")}
-              className="px-4 lg:px-5 py-2 rounded-full text-sm font-medium cursor-pointer
-              text-gray-700 hover:text-white hover:bg-[#1F4D3A]
-              transition-all duration-300"
-            >
-              HOME
-            </li>
-
-            <li
-              onClick={() => navigate("/collection")}
-              className="px-4 lg:px-5 py-2 rounded-full text-sm font-medium cursor-pointer
-              text-gray-700 hover:text-white hover:bg-[#1F4D3A]
-              transition-all duration-300"
-            >
-              COLLECTIONS
-            </li>
-
-            <li
-              onClick={() => navigate("/about")}
-              className="px-4 lg:px-5 py-2 rounded-full text-sm font-medium cursor-pointer
-              text-gray-700 hover:text-white hover:bg-[#1F4D3A]
-              transition-all duration-300"
-            >
-              ABOUT
-            </li>
-
-            <li
-              onClick={() => navigate("/contact")}
-              className="px-4 lg:px-5 py-2 rounded-full text-sm font-medium cursor-pointer
-              text-gray-700 hover:text-white hover:bg-[#1F4D3A]
-              transition-all duration-300"
-            >
-              CONTACT
-            </li>
-
-          </ul>
-        </div>
-
-
         <div className="flex items-center justify-end gap-4 min-w-[300px]">
 
 
-          <div className="relative w-[180px] lg:w-[230px]">
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              onClick={() => navigate("/collection")}
-              placeholder="Search..."
-              className="
-                w-full h-[40px]
-                rounded-full
-                border border-gray-300
-                pl-10 pr-4
-                text-sm
-                outline-none
-                focus:border-[#F83EAD]
-                focus:ring-2
-                focus:ring-pink-100
-                transition
-              "
-            />
-
-            <BiSearchAlt
-              className="
-                absolute left-3 top-1/2
-                -translate-y-1/2
-                text-gray-500
-                text-[20px]
-              "
-            />
-          </div>
+          <SearchBox />
 
 
           {!userData ? (
@@ -263,7 +191,28 @@ function Nav() {
               >
                 About
               </li>
-
+              <li
+              onClick={() => navigate("/contact")}
+              className="px-5 py-3
+                  text-gray-700
+                  cursor-pointer
+                  hover:bg-[#E1F2D0]
+                  hover:text-[#1F4D3A]
+                  transition"
+              >
+              Contact
+              </li>
+              <li
+              onClick={() => navigate("/collection")}
+                className="px-5 py-3
+                  text-gray-700
+                  cursor-pointer
+                  hover:bg-[#E1F2D0]
+                  hover:text-[#1F4D3A]
+                  transition"
+            >
+              Collections
+            </li>
             </ul>
           </div>
         )}
@@ -289,10 +238,7 @@ function Nav() {
 
         <div className="flex items-center gap-4">
 
-          <BiSearchAlt
-            className="w-[25px] h-[25px] text-gray-700"
-            onClick={() => navigate("/collection")}
-          />
+          <SearchBox />
 
           <div
             className="relative cursor-pointer"
